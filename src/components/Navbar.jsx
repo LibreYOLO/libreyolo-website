@@ -8,6 +8,7 @@ import { Menu, X, BookOpen, BarChart3, ExternalLink } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitcher from './LanguageSwitcher'
+import DocsSearch from './docs/DocsSearch'
 import { GithubIcon } from './BrandIcons'
 import { GITHUB_URL } from '@/lib/links'
 
@@ -60,6 +61,7 @@ export default function Navbar() {
                   src="/logo.png"
                   alt="LibreYOLO"
                   fill
+                  priority
                   className="object-contain dark:invert transition-all duration-300 group-hover:opacity-80 relative z-10"
                   sizes="32px"
                 />
@@ -112,6 +114,7 @@ export default function Navbar() {
 
             {/* Right Side */}
             <div className="hidden md:flex items-center gap-2">
+              <DocsSearch variant="navbar" globalModal />
               <LanguageSwitcher />
               <ThemeToggle />
               <a
@@ -127,6 +130,7 @@ export default function Navbar() {
 
             {/* Mobile Menu Button */}
             <div className="flex items-center gap-2 md:hidden">
+              <DocsSearch variant="navbar-mobile" />
               <LanguageSwitcher />
               <ThemeToggle />
               <button

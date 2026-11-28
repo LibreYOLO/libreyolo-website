@@ -191,15 +191,19 @@ export function HeroSection({ quickstartTabs = false }) {
                   {/* Mobile-only: full-width result image inside the same card, click to open full-size */}
                   <div className="lg:hidden border-t border-surface-200 dark:border-white/5">
                     <a
-                      href="https://raw.githubusercontent.com/LibreYOLO/libreyolo/release/libreyolo/assets/guggenheim-bilbao_result.jpg"
+                      href="/showcase/guggenheim-bilbao_result.jpg"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block relative group"
                       aria-label={t('viewFullDetection')}
                     >
-                      <img
-                        src="https://raw.githubusercontent.com/LibreYOLO/libreyolo/release/libreyolo/assets/guggenheim-bilbao_result.jpg"
+                      <Image
+                        src="/showcase/guggenheim-bilbao_result.jpg"
                         alt={t('detectionResultAlt')}
+                        width={1536}
+                        height={1194}
+                        priority
+                        sizes="100vw"
                         className="w-full h-auto block"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-active:opacity-100 transition-opacity" />
@@ -230,10 +234,14 @@ export function HeroSection({ quickstartTabs = false }) {
                     <span className="text-surface-500 text-sm font-mono">guggenheim-bilbao_result.jpg</span>
                   </div>
                   <div className="p-3">
-                    <img
-                      src="https://raw.githubusercontent.com/LibreYOLO/libreyolo/release/libreyolo/assets/guggenheim-bilbao_result.jpg"
+                    <Image
+                      src="/showcase/guggenheim-bilbao_result.jpg"
                       alt={t('detectionResultAlt')}
-                      className="rounded-lg w-full"
+                      width={1536}
+                      height={1194}
+                      priority
+                      sizes="(min-width: 1024px) 360px, 100vw"
+                      className="rounded-lg w-full h-auto"
                     />
                     <div className="mt-3 flex items-center justify-between text-xs">
                       <span className="text-emerald-400 font-mono">&#10003; {t('detected')}</span>

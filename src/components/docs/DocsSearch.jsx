@@ -1,37 +1,24 @@
 'use client'
 
 /*
- * Docs search: a build-time index, matched in the browser.
+ * Site-wide docs and model search: a build-time index, matched in the browser.
  *
  * The index (/docs/search-index.json) is fetched once, on first open, not on
  * page load, so a reader who never searches pays nothing for it.
  *
- * Scoring is hand-rolled rather than a fuzzy-match dependency. On a corpus of
- * this size the useful behaviour is narrow and specific: an exact title match
- * must win, a prefix must beat a substring, and a heading hit must be able to
- * deep-link to its anchor. A generic fuzzy library ranks "obb" above
- * "Oriented boxes" on edit distance and cannot do the anchor part at all.
- *
- * Every term must match somewhere (AND, not OR), because "rf-detr export"
- * should mean both words, which is what people expect from a docs box.
+ * Navbar mounts one instance with `globalModal` so Cmd/Ctrl+K, `/`, and any
+ * sidebar or mobile trigger open the same dialog without duplicate listeners.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { createPortal } from 'react-dom'
 import { useTranslations } from 'next-intl'
 import { Search, CornerDownLeft } from 'lucide-react'
+import { useRouter } from '@/i18n/navigation'
 import { slugifyHeading } from '@/lib/slugify-heading'
 
-/*
- * How well `term` matches inside `text`, 0 to 1.
- *
- * Plain substring matching is wrong here in a way that is easy to miss:
- * "torch" is a substring of "TorchScript", so a search for "torch free"
- * ranked an unrelated detector above the torch-free install page. Whole-word
- * hits therefore have to outrank word-prefix hits, which in turn outrank a
- * substring landing in the middle of a word. Prefixes still count, because a
- * reader typing "orient" expects to see "Oriented boxes" before they finish.
- */
+const OPEN_EVENT = 'libreyolo:open-search'
+
 function matchStrength(text, term) {
   const t = text.toLowerCase()
   if (!t.includes(term)) return 0
@@ -56,24 +43,18 @@ function scoreEntry(entry, terms) {
     for (const h of headings) {
       const hit = h.toLowerCase() === term ? 40 : 34 * matchStrength(h, term)
       if (hit > best) { best = hit; anchor = h }
-      // A heading match only supplies the anchor when nothing on the title
-      // scored higher, otherwise "export" on the RF-DETR page would jump past
-      // the introduction for a reader who searched the family name.
     }
 
-    // Keywords score below headings and above description: they are declared
-    // synonyms for the page, not text a reader will see on it, so they should
-    // pull a page into the results without outranking a real heading hit.
     for (const k of entry.k || []) best = Math.max(best, 22 * matchStrength(k, term))
     best = Math.max(best, 12 * matchStrength(desc, term))
-    if (!best) return null // every term must land somewhere
+    if (!best) return null
     total += best
   }
 
   return { entry, score: total, anchor }
 }
 
-export default function DocsSearch() {
+export default function DocsSearch({ variant = 'sidebar', globalModal = false }) {
   const t = useTranslations('DocsChrome')
   const router = useRouter()
   const [open, setOpen] = useState(false)
@@ -96,8 +77,10 @@ export default function DocsSearch() {
     }
   }, [index])
 
-  // Cmd/Ctrl+K opens, / opens when not already typing, Escape closes.
+  // Only the single globalModal instance listens for keyboard shortcuts and
+  // cross-component open requests.
   useEffect(() => {
+    if (!globalModal) return
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -111,14 +94,18 @@ export default function DocsSearch() {
         setOpen(true)
       }
     }
+    const onOpen = () => setOpen(true)
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+    window.addEventListener(OPEN_EVENT, onOpen)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener(OPEN_EVENT, onOpen)
+    }
+  }, [globalModal])
 
   useEffect(() => {
     if (!open) return
     load()
-    // The input mounts with the dialog, so focus after paint.
     const id = requestAnimationFrame(() => inputRef.current?.focus())
     return () => cancelAnimationFrame(id)
   }, [open, load])
@@ -135,6 +122,11 @@ export default function DocsSearch() {
 
   useEffect(() => { setActive(0) }, [query])
 
+  const triggerOpen = () => {
+    if (globalModal) setOpen(true)
+    else window.dispatchEvent(new CustomEvent(OPEN_EVENT))
+  }
+
   const go = (hit) => {
     if (!hit) return
     setOpen(false)
@@ -148,20 +140,47 @@ export default function DocsSearch() {
     else if (e.key === 'Enter') { e.preventDefault(); go(results[active]) }
   }
 
+  const trigger = variant === 'navbar' ? (
+    <button
+      type="button"
+      onClick={triggerOpen}
+      aria-label={t('searchTrigger')}
+      className="flex items-center gap-2 rounded-lg border border-surface-200 dark:border-white/10 px-2.5 py-1.5 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white hover:border-surface-300 dark:hover:border-white/20 hover:bg-surface-50 dark:hover:bg-white/5 transition-colors"
+    >
+      <Search className="h-3.5 w-3.5 shrink-0" />
+      <span className="hidden lg:inline text-[13px]">{t('searchTrigger')}</span>
+      <kbd className="hidden lg:inline-block rounded border border-surface-200 dark:border-white/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-surface-400 dark:text-surface-500">
+        ⌘K
+      </kbd>
+    </button>
+  ) : variant === 'navbar-mobile' ? (
+    <button
+      type="button"
+      onClick={triggerOpen}
+      aria-label={t('searchTrigger')}
+      className="p-2 rounded-lg text-surface-500 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white transition-colors"
+    >
+      <Search className="h-5 w-5" />
+    </button>
+  ) : (
+    <button
+      type="button"
+      onClick={triggerOpen}
+      className="flex w-full items-center gap-2 rounded-lg border border-surface-200 px-3 py-2 text-[13px] text-surface-500 transition-colors hover:border-surface-300 dark:border-white/[0.08] dark:text-surface-500 dark:hover:border-white/20"
+    >
+      <Search className="h-3.5 w-3.5 shrink-0" />
+      <span>{t('searchTrigger')}</span>
+      <kbd className="ml-auto hidden font-sans text-[11px] text-surface-400 dark:text-surface-600 sm:block">
+        /
+      </kbd>
+    </button>
+  )
+
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="flex w-full items-center gap-2 rounded-lg border border-surface-200 px-3 py-2 text-[13px] text-surface-500 transition-colors hover:border-surface-300 dark:border-white/[0.08] dark:text-surface-500 dark:hover:border-white/20"
-      >
-        <Search className="h-3.5 w-3.5 shrink-0" />
-        <span>{t('searchTrigger')}</span>
-        <kbd className="ml-auto hidden font-sans text-[11px] text-surface-400 dark:text-surface-600 sm:block">
-          /
-        </kbd>
-      </button>
+      {trigger}
 
-      {open && (
+      {globalModal && open && typeof document !== 'undefined' && createPortal(
         <div
           className="fixed inset-0 z-[60] flex items-start justify-center bg-black/50 p-4 pt-[12vh] backdrop-blur-sm"
           onClick={() => setOpen(false)}
@@ -196,6 +215,7 @@ export default function DocsSearch() {
                 {results.map((hit, i) => (
                   <li key={hit.entry.p + (hit.anchor || '')}>
                     <button
+                      type="button"
                       onMouseEnter={() => setActive(i)}
                       onClick={() => go(hit)}
                       className={`flex w-full items-center gap-3 px-4 py-2.5 text-left ${
@@ -224,7 +244,8 @@ export default function DocsSearch() {
               </ul>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   )

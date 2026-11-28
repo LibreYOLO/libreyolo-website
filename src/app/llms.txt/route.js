@@ -3,6 +3,7 @@ import { getAllDocPages } from '@/lib/docs'
 import { SITE_URL } from '@/i18n/metadata'
 import { routing, localeLabels } from '@/i18n/routing'
 import { GITHUB_URL, REDDIT_URL } from '@/lib/links'
+import { getModelStats, getExportFormats } from '@/lib/models-index'
 
 // Derived from routing.locales so adding a locale never leaves this stale.
 const LOCALE_SUMMARY = routing.locales
@@ -44,9 +45,19 @@ export function GET() {
     .map((a) => `- [${a.title}](${SITE_URL}/articles/${a.slug})${a.description ? `: ${a.description}` : ''}`)
     .join('\n')
 
-  const body = `# LibreYOLO: The MIT-Licensed YOLO Library
+  const stats = getModelStats()
+  const exportNames = getExportFormats().map((f) => f.label).join(', ')
 
-> LibreYOLO is an MIT-licensed Python library for YOLO and other computer vision models. It is an independent alternative to Ultralytics, with training, prediction, validation and export. Pretrained weights carry separate licenses.
+  const body = `# LibreYOLO: MIT-Licensed Computer Vision Library
+
+> LibreYOLO (v${stats.version}) is an MIT-licensed Python library and CLI to train, run, quantize, and export ${stats.families} computer vision model families across ${stats.tasks} tasks through one LibreYOLO() API. It is a free, MIT-licensed alternative to Ultralytics with no AGPL dependencies. Pretrained checkpoints state their own licenses on Hugging Face.
+
+## Core capabilities
+- **Scope**: ${stats.families} model families across ${stats.tasks} tasks (detection, instance/promptable/semantic/panoptic segmentation, pose, oriented boxes, 3D detection, classification, depth, surface normals, albedo, edge detection, optical flow, embeddings, body mesh, restoration, matting, OCR, point counting, gaze, open-vocabulary / VLMs, image generation, 3D generation, robot policies).
+- **State-of-the-art models beyond YOLO**: RF-DETR, D-FINE, DEIM, EdgeCrafter, RT-DETR v1/v2/v4, YOLOv9, YOLOX, YOLO-NAS, SAM / SAM 2 / SAM 3, Depth Anything 3 / V2, MoGe-3, SEA-RAFT, PP-OCRv5, DeepSeek-OCR, Grounding DINO, Qwen3-VL, Gemma 4, Florence-2, BiRefNet, Real-ESRGAN, FLUX.2 klein, TRELLIS.2, Speridlabs Idol, and LibreVLA (SmolVLA, ACT, Diffusion Policy).
+- **PyTorch quantization**: \`model.quantize()\` and \`libreyolo quantize\` with 9 recipes (\`fp16\`, \`bf16\`, \`fp8\`, \`int8\`, \`w4a16\`, \`w4a8\`, \`nvfp4\`, \`mxfp4\`, \`int2\`), unlabeled calibration, QAT, QAD (distillation), and QDQ INT8 ONNX export.
+- **Export and serving**: ${getExportFormats().length} export formats (${exportNames}), plus Hailo static ONNX workflow, NVIDIA Triton serving, and DeepStream config generation.
+- **Training and inference**: multi-GPU, LoRA, layer freezing, distillation, mixed precision, built-in augmentations, COCO mAP validation, W&B / MLflow / TensorBoard logging; load local checkpoints or Hugging Face repos directly; run on images, video, webcams, RTSP streams, YouTube URLs, or screen capture.
 
 libreyolo.com is the official site of the LibreYOLO open-source library: documentation, model zoo, dataset zoo, commercial licensing guide, and articles. Pages are also served under a locale path prefix (e.g. ${SITE_URL}/zh/models) for: ${LOCALE_SUMMARY}. Documentation is available in those languages; a page without a translated twin falls back to English. Article translations are available per article; untranslated articles fall back to English.
 
@@ -57,7 +68,7 @@ libreyolo.com is the official site of the LibreYOLO open-source library: documen
 - [The whole documentation as one file](${SITE_URL}/llms-full.txt)
 
 ## Key pages
-- [Home](${SITE_URL}/): the YOLO library, task explorer, quickstart and guidance for moving from Ultralytics
+- [Home](${SITE_URL}/): ${stats.families} model families across ${stats.tasks} tasks, task explorer, quickstart, quantization, and export
 - [Model Zoo](${SITE_URL}/models): model families and pretrained weights; check each checkpoint's license
 - [Benchmarks](${SITE_URL}/benchmarks): measured COCO accuracy, RF100-VL transfer across 100 real-world datasets, and latency on real hardware
 - [Commercial Guide](${SITE_URL}/commercial): how to use LibreYOLO in proprietary, closed-source commercial applications under the MIT license

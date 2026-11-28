@@ -31,6 +31,7 @@ const descriptions = {
     "Separate a foreground subject from its background with a soft alpha matte.",
   restore:
     "Restore or upscale images with specialist models. The supported operation depends on the model.",
+  flow: "Estimate per-pixel motion between consecutive frames.",
   mesh: "Recover a 3D body mesh from a person in an image.",
 };
 

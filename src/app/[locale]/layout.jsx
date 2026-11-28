@@ -8,6 +8,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing, localeHtmlLang } from '@/i18n/routing'
 import { buildAlternates, ogLocale, localeUrl, SITE_URL, OG_IMAGE } from '@/i18n/metadata'
+import { getModelStats, getExportFormats } from '@/lib/models-index'
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -66,16 +67,28 @@ export async function generateMetadata({ params }) {
   }
 }
 
+const modelStats = getModelStats()
+const exportLabels = getExportFormats().map((f) => f.label).join(', ')
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   '@id': `${SITE_URL}/#software`,
   name: 'LibreYOLO',
-  description: 'MIT-licensed Python library for YOLO and other computer vision models, with training, prediction, validation and export.',
+  softwareVersion: modelStats.version,
+  description: `MIT-licensed Python computer vision library to train, run, quantize, and export ${modelStats.families} model families across ${modelStats.tasks} tasks, including RF-DETR, D-FINE, DEIM, EdgeCrafter, YOLOv9, RT-DETR, SAM 3, Depth Anything 3, OCR, VLMs, restoration, image and 3D generation, and robot policies.`,
   url: SITE_URL,
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Windows, macOS, Linux',
   license: 'https://opensource.org/license/mit',
+  featureList: [
+    `${modelStats.families} model families across ${modelStats.tasks} computer vision tasks under one Python API and CLI`,
+    'State-of-the-art detectors including RF-DETR, D-FINE, DEIM, EdgeCrafter, RT-DETR v1/v2/v4, YOLOv9, YOLOX, and YOLO-NAS',
+    'Segmentation (SAM, SAM 2, SAM 3, RF-DETR, SegFormer, EoMT), pose, oriented boxes, 3D detection, depth, optical flow, OCR, VLMs, restoration, matting, image and 3D generation, and robot policies',
+    'Built-in PyTorch quantization (fp16, bf16, fp8, int8, w4a16, w4a8, nvfp4, mxfp4, int2) with unlabeled calibration, QAT, QAD, and QDQ INT8 ONNX export',
+    `Export to ${exportLabels}, plus Hailo static ONNX, NVIDIA Triton serving, and DeepStream configs`,
+    'MIT-licensed library code with no AGPL dependencies',
+  ],
   offers: {
     '@type': 'Offer',
     price: '0',

@@ -1,12 +1,14 @@
 import { ImageResponse } from 'next/og'
 import fs from 'fs'
 import path from 'path'
+import { getModelStats } from '@/lib/models-index'
 
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const alt = 'LibreYOLO: The MIT-Licensed YOLO Library'
 
 export default function OpenGraphImage() {
+  const stats = getModelStats()
   const logoData = fs.readFileSync(path.join(process.cwd(), 'public', 'logo.png'))
   const logoSrc = `data:image/png;base64,${logoData.toString('base64')}`
 
@@ -44,7 +46,7 @@ export default function OpenGraphImage() {
             textAlign: 'center',
           }}
         >
-          Train, predict and export with YOLO9, RF-DETR and more.
+          {`Train, run, quantize and export ${stats.families} model families across ${stats.tasks} tasks.`}
         </div>
         <div style={{ fontSize: 24, color: '#0891b2', marginTop: 36 }}>libreyolo.com</div>
       </div>

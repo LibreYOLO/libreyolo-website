@@ -28,7 +28,7 @@ const HF_ORG = REGISTRY.hf_org || 'https://huggingface.co/LibreYOLO'
 const TASK_ORDER = [
   'detect', 'segment', 'pose', 'classify', 'obb', 'depth',
   'semantic', 'panoptic', 'point', 'ocr', 'embed', 'gaze',
-  'edge', 'normal', 'matte', 'restore', 'mesh',
+  'edge', 'normal', 'flow', 'matte', 'restore', 'mesh',
 ]
 
 // Task presentation. `video` wins over `image` when both exist.
@@ -43,6 +43,7 @@ const TASK_ORDER = [
 // licences permit; redistributing the weights is what LibreYOLO does not do.
 const TASK_META = {
   detect3d: { label: '3D detection', blurb: 'Camera-frame cuboids from a single image.' },
+  flow: { label: 'Optical flow', blurb: 'Per-pixel motion between consecutive frames.' },
   albedo: { label: 'Albedo', blurb: 'Intrinsic surface color in linear RGB.' },
   act: { label: 'Robot policies', blurb: 'Action chunks from camera observations and robot state.' },
   generate: { label: 'Image generation', blurb: 'An image from a text prompt, with the seed that makes it again.' },
@@ -345,4 +346,8 @@ export function getTasksByModel() {
     }
   }
   return out
+}
+
+export function getExportFormats() {
+  return REGISTRY.export_formats ?? []
 }
