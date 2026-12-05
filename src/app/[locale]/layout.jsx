@@ -1,6 +1,8 @@
 import '../globals.css'
+import Script from 'next/script'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import PostHogProvider from '@/components/PostHogProvider'
 import { Outfit, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
@@ -9,6 +11,8 @@ import { notFound } from 'next/navigation'
 import { routing, localeHtmlLang } from '@/i18n/routing'
 import { buildAlternates, ogLocale, localeUrl, SITE_URL, OG_IMAGE } from '@/i18n/metadata'
 import { getModelStats, getExportFormats } from '@/lib/models-index'
+
+const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -139,6 +143,15 @@ export default async function LocaleLayout({ children, params }) {
             <Footer />
           </div>
           <Analytics />
+          <PostHogProvider />
+          {cfAnalyticsToken && (
+            <Script
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              type="module"
+              data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+              strategy="afterInteractive"
+            />
+          )}
         </NextIntlClientProvider>
       </body>
     </html>
