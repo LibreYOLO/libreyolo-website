@@ -16,6 +16,8 @@ const nextConfig = {
   // Preserve the public pathname through Proxy. Otherwise the local server can
   // combine next-intl's English rewrite with its canonical redirect into a loop.
   skipProxyUrlNormalize: true,
+  // Required for PostHog reverse proxy endpoints (e.g. /ingest/e/) which use trailing slashes.
+  skipTrailingSlashRedirect: true,
   turbopack: {
     root: '.',
   },
@@ -24,6 +26,21 @@ const nextConfig = {
   // fetches; no server function reads them.
   outputFileTracingExcludes: {
     '*': ['public/idol-gallery/**', 'public/idol-vs/**'],
+  },
+  // First-party reverse proxy for PostHog so analytics stay reliable behind
+  // ad-blockers and in regions where third-party analytics domains are blocked.
+  async rewrites() {
+    const region = process.env.NEXT_PUBLIC_POSTHOG_REGION === 'us' ? 'us' : 'eu'
+    return [
+      {
+        source: '/ingest/static/:path*',
+        destination: `https://${region}-assets.i.posthog.com/static/:path*`,
+      },
+      {
+        source: '/ingest/:path*',
+        destination: `https://${region}.i.posthog.com/:path*`,
+      },
+    ]
   },
   async headers() {
     return [
