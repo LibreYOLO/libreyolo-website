@@ -9,7 +9,7 @@ import SupportCallout from '@/components/SupportCallout'
 import { GithubIcon } from '@/components/BrandIcons'
 import OnboardAgent from '@/components/OnboardAgent'
 import {
-  Unlock, Layers, ArrowRight,
+  Unlock, Layers, ArrowRight, Heart,
   Code2, Scale, Copy, Check, CheckCircle2,
   Upload, RefreshCw, MessageSquareQuote,
   Cpu, X as XIcon, BarChart3, ChevronLeft, ChevronRight
@@ -743,13 +743,93 @@ function CTASection() {
   )
 }
 
+const HOME_SPONSORS = [
+  { name: 'EverXCloud', href: 'https://everxcloud.ai', avatar: '/supporters/everxcloud.png' },
+]
+
+const HOME_SUPPORTERS = [
+  { name: 'Mattia Di Giusto', href: 'https://github.com/picjul', avatar: '/supporters/picjul.png' },
+  { name: 'Thomas Lefebvre (ma.ge)', href: 'https://github.com/Magellol', avatar: '/supporters/Magellol.png' },
+  { name: 'Lucas Mello', href: 'https://opencollective.com/guest-7130697f', avatar: '/supporters/lucas-mello.png' },
+]
+
+function SponsorsStrip() {
+  return (
+    <div className="rounded-xl border border-surface-200 dark:border-white/10 bg-white dark:bg-white/[0.03] px-6 py-4 sm:px-8 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-surface-500 dark:text-surface-400">
+            Sponsors
+          </span>
+          <div className="flex items-center gap-2">
+            {HOME_SPONSORS.map((sponsor) => (
+              <a
+                key={sponsor.name}
+                href={sponsor.href}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                title={sponsor.name}
+                className="block rounded-full ring-1 ring-surface-200 dark:ring-white/15 hover:ring-libre-500 dark:hover:ring-libre-400 transition-all hover:scale-105"
+              >
+                <img
+                  src={sponsor.avatar}
+                  alt={sponsor.name}
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="w-10 h-10 rounded-full block"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="hidden sm:block h-6 w-px bg-surface-200 dark:bg-white/10" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-surface-500 dark:text-surface-400">
+            Supporters
+          </span>
+          <div className="flex items-center gap-2">
+            {HOME_SUPPORTERS.map((supporter) => (
+              <a
+                key={supporter.name}
+                href={supporter.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={supporter.name}
+                className="block rounded-full ring-1 ring-surface-200 dark:ring-white/15 hover:ring-libre-500 dark:hover:ring-libre-400 transition-all hover:scale-105"
+              >
+                <img
+                  src={supporter.avatar}
+                  alt={supporter.name}
+                  width={40}
+                  height={40}
+                  loading="lazy"
+                  className="w-10 h-10 rounded-full block"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Link
+        href="/sponsors"
+        className="shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-libre-600 to-libre-700 hover:from-libre-700 hover:to-libre-800 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all whitespace-nowrap"
+      >
+        <Heart className="w-4 h-4 fill-current" />
+        Become a sponsor
+      </Link>
+    </div>
+  )
+}
+
 export default function LegacyHome({ quickstartTabs = false, afterSupport = null }) {
   return (
     <>
       <HeroSection quickstartTabs={quickstartTabs} />
       <section className="px-6 pb-16">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl mx-auto space-y-4">
           <SupportCallout />
+          <SponsorsStrip />
         </div>
       </section>
       {afterSupport}

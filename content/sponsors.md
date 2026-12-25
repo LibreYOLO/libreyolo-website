@@ -94,13 +94,14 @@ release notes.
 
 Companies and hardware manufacturers that contribute, listed by logo.
 
-None yet.
+[![EverXCloud](/supporters/everxcloud.png)](https://everxcloud.ai)
 
 ## Supporters (individuals)
 
 People who contribute any amount, listed by name. Thank you to everyone who has donated:
 
-[![Mattia Di Giusto](/supporters/picjul.png)](https://github.com/picjul) [![Thomas Lefebvre](/supporters/Magellol.png)](https://github.com/Magellol)
+[![Mattia Di Giusto](/supporters/picjul.png)](https://github.com/picjul) [![Thomas Lefebvre](/supporters/Magellol.png)](https://github.com/Magellol) [![Lucas Mello](/supporters/lucas-mello.png)](https://opencollective.com/guest-7130697f)
 
 - Mattia Di Giusto
 - Thomas Lefebvre (ma.ge)
+- Lucas Mello

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, BookOpen, ExternalLink } from 'lucide-react'
+import { Menu, X, BookOpen, ExternalLink, Heart } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -77,7 +77,7 @@ export default function Navbar() {
             <div className="hidden xl:flex items-center gap-1">
               {navLinks.map((link) => {
                 const isActive = pathname === link.path
-                const base = 'whitespace-nowrap px-2.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5'
+                const base = 'whitespace-nowrap px-2 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5'
                 const className = link.highlight
                   // libre-500 leaves white text at 3.5:1; start at libre-600 and
                   // darken on hover so the whole gradient clears AA.
@@ -117,6 +117,10 @@ export default function Navbar() {
               <DocsSearch variant="navbar" globalModal />
               <LanguageSwitcher />
               <ThemeToggle />
+              <Link href="/sponsors" className={repoButtonClass}>
+                <Heart className="w-4 h-4 text-libre-600 dark:text-libre-400" />
+                Sponsor
+              </Link>
               <a
                 href={GITHUB_URL}
                 target="_blank"
@@ -190,6 +194,13 @@ export default function Navbar() {
                   </Link>
                 )
               })}
+              <Link
+                href="/sponsors"
+                className={`${repoButtonClass} mt-2 justify-center`}
+              >
+                <Heart className="w-4 h-4 text-libre-600 dark:text-libre-400" />
+                Sponsor
+              </Link>
               <a
                 href={GITHUB_URL}
                 target="_blank"
