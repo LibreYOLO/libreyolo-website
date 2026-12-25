@@ -664,5 +664,9 @@
     "open": "Abrir el diagrama completo",
     "description": "Elige una variante o la vista de la familia y selecciona un bloque para ver los detalles. Abre el diagrama completo para ampliar o descargar SVG y PNG. Los diagramas están en inglés.",
     "view": "Diagrama"
+  },
+  "Agent": {
+    "button": "Prepara a tu agente",
+    "copied": "Copiado. Pégalo en tu agente"
   }
 }

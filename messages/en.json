@@ -664,5 +664,9 @@
     "open": "Open full diagram",
     "description": "Select a variant or family overview, then select a block for details. Open the full diagram to zoom or download SVG and PNG.",
     "view": "Diagram"
+  },
+  "Agent": {
+    "button": "Onboard Your Agent",
+    "copied": "Copied. Paste it into your agent"
   }
 }

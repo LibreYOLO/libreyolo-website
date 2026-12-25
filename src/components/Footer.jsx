@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import { ExternalLink, Linkedin } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { GithubIcon, RedditIcon } from './BrandIcons'
+import OnboardAgent from './OnboardAgent'
 import { GITHUB_URL, REDDIT_URL } from '@/lib/links'
 
 export default function Footer() {
@@ -51,6 +52,7 @@ export default function Footer() {
                 <RedditIcon className="w-5 h-5" />
               </a>
             </div>
+            <OnboardAgent className="mt-6 w-fit" />
           </div>
 
           {/* Links */}

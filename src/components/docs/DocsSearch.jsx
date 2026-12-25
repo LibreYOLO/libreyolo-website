@@ -148,8 +148,8 @@ export default function DocsSearch({ variant = 'sidebar', globalModal = false })
       className="flex items-center gap-2 rounded-lg border border-surface-200 dark:border-white/10 px-2.5 py-1.5 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white hover:border-surface-300 dark:hover:border-white/20 hover:bg-surface-50 dark:hover:bg-white/5 transition-colors"
     >
       <Search className="h-3.5 w-3.5 shrink-0" />
-      <span className="hidden lg:inline text-[13px]">{t('searchTrigger')}</span>
-      <kbd className="hidden lg:inline-block rounded border border-surface-200 dark:border-white/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-surface-400 dark:text-surface-500">
+      <span className="hidden 2xl:inline text-[13px]">{t('searchTrigger')}</span>
+      <kbd className="hidden 2xl:inline-block rounded border border-surface-200 dark:border-white/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-surface-400 dark:text-surface-500">
         ⌘K
       </kbd>
     </button>

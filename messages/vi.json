@@ -664,5 +664,9 @@
     "open": "Mở sơ đồ đầy đủ",
     "description": "Chọn một biến thể hoặc tổng quan dòng mô hình, rồi chọn khối để xem chi tiết. Mở sơ đồ đầy đủ để phóng to hoặc tải xuống SVG và PNG. Sơ đồ sử dụng tiếng Anh.",
     "view": "Sơ đồ"
+  },
+  "Agent": {
+    "button": "Thiết lập agent",
+    "copied": "Đã sao chép. Dán vào agent"
   }
 }

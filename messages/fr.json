@@ -664,5 +664,9 @@
     "open": "Ouvrir le schéma complet",
     "description": "Choisissez une variante ou la vue de la famille, puis un bloc pour les détails. Ouvrez le schéma complet pour zoomer ou télécharger SVG et PNG. Les schémas sont en anglais.",
     "view": "Schéma"
+  },
+  "Agent": {
+    "button": "Préparez votre agent",
+    "copied": "Copié. Collez-le dans votre agent"
   }
 }

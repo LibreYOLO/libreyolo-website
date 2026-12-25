@@ -664,5 +664,9 @@
     "open": "Vollständiges Diagramm öffnen",
     "description": "Wähle eine Variante oder die Familienübersicht und dann einen Block für Details. Öffne das vollständige Diagramm zum Zoomen oder Herunterladen als SVG und PNG. Die Diagramme sind auf Englisch.",
     "view": "Diagramm"
+  },
+  "Agent": {
+    "button": "Agent einrichten",
+    "copied": "Kopiert. In deinen Agenten einfügen"
   }
 }

@@ -4,11 +4,12 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, BookOpen, BarChart3, ExternalLink } from 'lucide-react'
+import { Menu, X, BookOpen, ExternalLink } from 'lucide-react'
 import { Link, usePathname } from '@/i18n/navigation'
 import ThemeToggle from './ThemeToggle'
 import LanguageSwitcher from './LanguageSwitcher'
 import DocsSearch from './docs/DocsSearch'
+import OnboardAgent from './OnboardAgent'
 import { GithubIcon } from './BrandIcons'
 import { GITHUB_URL } from '@/lib/links'
 
@@ -24,10 +25,9 @@ export default function Navbar() {
   const navLinks = [
     { name: t('home'), path: '/' },
     { name: t('models'), path: '/models' },
-    { name: t('benchmarks'), path: '/benchmarks', icon: BarChart3 },
     { name: t('commercial'), path: '/commercial' },
     { name: t('articles'), path: '/articles' },
-    { name: t('docs'), path: '/docs', icon: BookOpen, highlight: true },
+    { name: t('docs'), path: '/docs', icon: BookOpen },
   ]
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-surface-950/80 backdrop-blur-xl border-b border-surface-200/50 dark:border-white/5 shadow-sm dark:shadow-none ${
           isScrolled
             ? ''
-            : 'md:bg-transparent md:backdrop-blur-none md:border-transparent md:shadow-none'
+            : 'xl:bg-transparent xl:backdrop-blur-none xl:border-transparent xl:shadow-none'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -74,10 +74,10 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden xl:flex items-center gap-1">
               {navLinks.map((link) => {
                 const isActive = pathname === link.path
-                const base = 'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5'
+                const base = 'whitespace-nowrap px-2.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-1.5'
                 const className = link.highlight
                   // libre-500 leaves white text at 3.5:1; start at libre-600 and
                   // darken on hover so the whole gradient clears AA.
@@ -113,7 +113,7 @@ export default function Navbar() {
             </div>
 
             {/* Right Side */}
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden xl:flex items-center gap-2">
               <DocsSearch variant="navbar" globalModal />
               <LanguageSwitcher />
               <ThemeToggle />
@@ -124,12 +124,13 @@ export default function Navbar() {
                 className={repoButtonClass}
               >
                 <GithubIcon className="w-4 h-4" />
-                {t('github')}
+                <span className="sr-only">{t('github')}</span>
               </a>
+              <OnboardAgent right />
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-2 max-[359px]:gap-0 xl:hidden">
               <DocsSearch variant="navbar-mobile" />
               <LanguageSwitcher />
               <ThemeToggle />
@@ -153,7 +154,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 z-40 md:hidden bg-white/95 dark:bg-surface-950/95 backdrop-blur-xl border-b border-surface-200 dark:border-white/5"
+            className="fixed inset-x-0 top-16 lg:top-20 z-40 xl:hidden bg-white/95 dark:bg-surface-950/95 backdrop-blur-xl border-b border-surface-200 dark:border-white/5"
           >
             <div className="px-6 py-4 space-y-2">
               {navLinks.map((link) => {
@@ -198,6 +199,7 @@ export default function Navbar() {
                 <GithubIcon className="w-4 h-4" />
                 {t('github')}
               </a>
+              <OnboardAgent />
             </div>
           </motion.div>
         )}

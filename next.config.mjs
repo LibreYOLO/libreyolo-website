@@ -62,10 +62,12 @@ const nextConfig = {
       '/cursor-hackathon': '/docs/quickstart',
     }
     const locales = 'en|zh|es|it|pt|fr|ru|id|vi|de|pl|ja|ko|uk'
-    return Object.entries(moved).flatMap(([from, to]) => [
-      { source: from, destination: to, permanent: true },
-      { source: `/:locale(${locales})${from}`, destination: `/:locale${to}`, permanent: true },
-    ])
+    const go = (from, to, permanent = true) => [
+      { source: from, destination: to, permanent },
+      { source: `/:locale(${locales})${from}`, destination: `/:locale${to}`, permanent },
+    ]
+    // Temporary: /benchmarks gets a better destination later.
+    return [...Object.entries(moved).flatMap(([from, to]) => go(from, to)), ...go('/benchmarks', '/models', false)]
   },
 }
 

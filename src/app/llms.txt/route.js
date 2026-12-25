@@ -70,7 +70,6 @@ libreyolo.com is the official site of the LibreYOLO open-source library: documen
 ## Key pages
 - [Home](${SITE_URL}/): ${stats.families} model families across ${stats.tasks} tasks, task explorer, quickstart, quantization, and export
 - [Model Zoo](${SITE_URL}/models): model families and pretrained weights; check each checkpoint's license
-- [Benchmarks](${SITE_URL}/benchmarks): measured COCO accuracy, RF100-VL transfer across 100 real-world datasets, and latency on real hardware
 - [Commercial Guide](${SITE_URL}/commercial): how to use LibreYOLO in proprietary, closed-source commercial applications under the MIT license
 - [Sponsors](${SITE_URL}/sponsors): the LibreYOLO Sponsorship Program, how the project accepts money, what it funds, and what sponsors receive
 - [Privacy Policy](${SITE_URL}/privacy): the library and agent plugins collect no data; what the website measures

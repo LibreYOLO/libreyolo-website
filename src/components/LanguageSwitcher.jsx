@@ -76,7 +76,7 @@ export default function LanguageSwitcher({ className = '' }) {
         className="inline-flex items-center gap-1.5 rounded-lg border border-surface-200 px-2 py-1.5 text-xs font-medium text-surface-500 transition-colors hover:text-surface-900 dark:border-white/10 dark:text-surface-400 dark:hover:text-white"
       >
         <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-        <span lang={localeHtmlLang[locale]}>{localeLabels[locale]}</span>
+        <span lang={localeHtmlLang[locale]} className="max-[359px]:hidden">{localeLabels[locale]}</span>
       </button>
 
       {open && (

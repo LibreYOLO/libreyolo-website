@@ -33,21 +33,23 @@ const TASK_ORDER = [
 
 // Task presentation. `video` wins over `image` when both exist.
 //
-// Every still under /showcase/task-* is a real LibreYOLO run, rendered by
-// scripts/build-task-art over the library's own demo photographs. Re-run that
-// script to regenerate them. All 17 tasks have artwork.
+// Every still under /showcase/task-* is a real LibreYOLO run. Most are rendered
+// by scripts/build-task-art over the library's own demo photographs. semantic
+// (LibreEoMTl), panoptic (LibreEoMTl), mesh and detect3d use CC0 photographs from
+// ISO Republic, act a frame of lerobot/svla_so101_pickplace (Apache 2.0). albedo
+// has no artwork yet: its base model is a 41 GB download.
 //
 // Two needed weights LibreYOLO cannot host, so their recipes expect a local
 // checkpoint: edge (TEED, BIPED-trained, non-commercial) and mesh (SAM 3D
 // Body, which also needs Meta's own package). Running them is use, which both
 // licences permit; redistributing the weights is what LibreYOLO does not do.
 const TASK_META = {
-  detect3d: { label: '3D detection', blurb: 'Camera-frame cuboids from a single image.' },
-  flow: { label: 'Optical flow', blurb: 'Per-pixel motion between consecutive frames.' },
+  detect3d: { label: '3D detection', blurb: 'Camera-frame cuboids from a single image.', image: '/showcase/task-detect3d.jpg' },
+  flow: { label: 'Optical flow', blurb: 'Per-pixel motion between consecutive frames.', image: '/showcase/task-flow.jpg' },
   albedo: { label: 'Albedo', blurb: 'Intrinsic surface color in linear RGB.' },
-  act: { label: 'Robot policies', blurb: 'Action chunks from camera observations and robot state.' },
-  generate: { label: 'Image generation', blurb: 'An image from a text prompt, with the seed that makes it again.' },
-  generate3d: { label: '3D generation', blurb: 'The whole object as 3D Gaussian splats, from one picture of it.' },
+  act: { label: 'Robot policies', blurb: 'Action chunks from camera observations and robot state.', image: '/showcase/task-act.jpg' },
+  generate: { label: 'Image generation', blurb: 'An image from a text prompt, with the seed that makes it again.', image: '/showcase/task-generate.jpg' },
+  generate3d: { label: '3D generation', blurb: 'The whole object as 3D Gaussian splats, from one picture of it.', image: '/showcase/task-generate3d.jpg' },
   detect: {
     label: 'Detection',
     blurb: 'Boxes around objects. The task most of the library is built for.',
@@ -134,8 +136,9 @@ const TASK_META = {
   mesh: {
     label: 'Mesh',
     blurb: '3D geometry from an image.',
-    // No still until task-mesh.jpg is re-rendered from guggenheim-bilbao.jpg
-    // (SAM 3D Body needs CUDA); the old one showed the banned parkour.jpg.
+    // InstantHMR on a CC0 photo (isorepublic.com/photo/skateboarders). It gets the
+    // upside-down jumper of guggenheim-bilbao.jpg wrong.
+    image: '/showcase/task-mesh.jpg',
   },
 }
 

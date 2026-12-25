@@ -320,7 +320,7 @@ export default function Models() {
           <div className="mt-10 space-y-14">
             {INDEX.map((group) => (
               <section key={group.task}>
-                <div className="grid gap-6 md:grid-cols-[minmax(0,280px)_1fr] md:gap-8">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,280px)_1fr] md:gap-8">
                   <div>
                     <TaskArt group={{ ...group, label: label(group) }} onOpen={setLightbox} />
                   </div>
@@ -336,7 +336,7 @@ export default function Models() {
                     {blurb(group) && (
                       <p className="mt-1 text-sm text-surface-500 dark:text-surface-400">{blurb(group)}</p>
                     )}
-                    <div className="mt-4 grid gap-x-8 sm:grid-cols-2">
+                    <div className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                       {group.models.map((m) => (
                         <ModelRow
                           key={`${group.task}-${m.key}`}

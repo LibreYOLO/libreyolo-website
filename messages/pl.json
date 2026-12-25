@@ -664,5 +664,9 @@
     "open": "Otwórz pełny diagram",
     "description": "Wybierz wariant lub przegląd rodziny, a następnie blok, aby zobaczyć szczegóły. Otwórz pełny diagram, aby powiększyć go lub pobrać SVG i PNG. Diagramy są w języku angielskim.",
     "view": "Diagram"
+  },
+  "Agent": {
+    "button": "Przygotuj agenta",
+    "copied": "Skopiowano. Wklej do agenta"
   }
 }

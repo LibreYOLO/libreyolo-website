@@ -35,7 +35,7 @@ const sections = [
   {
     heading: 'This website',
     body: [
-      'libreyolo.com is hosted on Vercel and uses Vercel Web Analytics to count page views. It does not use cookies for analytics and does not identify individual visitors; we see aggregated numbers such as page views, referring sites and countries. We also use Google Search Console and Bing Webmaster Tools, which report aggregated search statistics.',
+      'libreyolo.com is hosted on Vercel and uses Vercel Web Analytics, Cloudflare Web Analytics and PostHog to count page views. It does not use cookies for analytics and does not identify individual visitors; we see aggregated numbers such as page views, referring sites and countries. We also use Google Search Console and Bing Webmaster Tools, which report aggregated search statistics.',
       'The website has no accounts, forms or newsletter, and we do not sell or share data.',
     ],
   },
@@ -54,5 +54,5 @@ const sections = [
 ]
 
 export default function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" updated="November 11, 2026" sections={sections} />
+  return <LegalPage title="Privacy Policy" updated="December 26, 2026" sections={sections} />
 }

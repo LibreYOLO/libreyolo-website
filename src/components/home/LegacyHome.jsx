@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Link } from '@/i18n/navigation'
 import SupportCallout from '@/components/SupportCallout'
+import { GithubIcon } from '@/components/BrandIcons'
+import OnboardAgent from '@/components/OnboardAgent'
 import {
   Unlock, Layers, ArrowRight,
   Code2, Scale, Copy, Check, CheckCircle2,
@@ -58,7 +60,7 @@ export function HeroSection({ quickstartTabs = false }) {
   return (
     <section className="relative md:min-h-screen md:flex md:items-center md:justify-center overflow-hidden">
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-6 lg:px-8 pt-24 pb-12 md:pt-32 md:pb-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 md:px-6 lg:px-8 pt-24 pb-12 md:pt-32 md:pb-20">
         <motion.div
           initial="initial"
           animate="animate"
@@ -91,22 +93,16 @@ export function HeroSection({ quickstartTabs = false }) {
             variants={fadeInUp}
             className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
           >
-            <Link
-              href="/docs"
-              className="btn-primary group flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-libre-500 to-libre-600 rounded-xl text-white font-semibold text-base sm:text-lg"
-            >
-              {tc('getStarted')}
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
             <a
               href="https://github.com/LibreYOLO/libreyolo"
               target="_blank"
               rel="noopener"
-              className="flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-white/5 hover:bg-surface-100 dark:hover:bg-white/10 border border-surface-300 dark:border-white/10 rounded-xl text-surface-800 dark:text-white font-medium text-base sm:text-lg transition-all shadow-sm dark:shadow-none"
+              className="btn-primary group flex items-center justify-center gap-2 h-[52px] sm:h-[60px] px-6 sm:px-8 bg-gradient-to-r from-libre-500 to-libre-600 rounded-full text-white font-semibold text-base sm:text-lg"
             >
-              <Code2 className="w-5 h-5 text-libre-500 dark:text-libre-400" />
-              {t('viewGithub')}
+              <GithubIcon className="w-5 h-5" />
+              {tc('getStarted')}
             </a>
+            <OnboardAgent large />
           </motion.div>
 
           {/* Hero Visual */}

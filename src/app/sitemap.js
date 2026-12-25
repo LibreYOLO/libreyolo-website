@@ -54,7 +54,6 @@ export default function sitemap() {
     { path: '/commercial', priority: 0.8 },
     { path: '/sponsors', priority: 0.6 },
     { path: '/articles', priority: 0.9 },
-    { path: '/benchmarks', priority: 0.9 },
   ].flatMap(({ path, priority }) => bilingual(path, priority))
 
   /*

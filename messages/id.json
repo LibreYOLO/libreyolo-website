@@ -664,5 +664,9 @@
     "open": "Buka diagram lengkap",
     "description": "Pilih varian atau ikhtisar keluarga, lalu pilih blok untuk melihat detail. Buka diagram lengkap untuk memperbesar atau mengunduh SVG dan PNG. Diagram menggunakan bahasa Inggris.",
     "view": "Diagram"
+  },
+  "Agent": {
+    "button": "Siapkan agen Anda",
+    "copied": "Disalin. Tempel ke agen Anda"
   }
 }
