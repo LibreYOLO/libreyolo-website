@@ -162,6 +162,10 @@
     "familyCount": "{count} 个系列",
     "weightsShort": "权重",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "去除光照和阴影后，表面的真实颜色。示意图。"
+      },
       "detect": {
         "label": "目标检测",
         "blurb": "为目标画出边界框，也是这个库最主要的任务。"

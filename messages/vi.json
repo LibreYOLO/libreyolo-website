@@ -162,6 +162,10 @@
     "familyCount": "{count} họ mô hình",
     "weightsShort": "trọng số",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "Màu thật của bề mặt, không có ánh sáng hay bóng đổ. Hình minh họa."
+      },
       "detect": {
         "label": "Phát hiện",
         "blurb": "Hộp bao quanh các đối tượng. Tác vụ mà phần lớn thư viện được xây dựng để phục vụ."

@@ -162,6 +162,10 @@
     "familyCount": "{count} familias",
     "weightsShort": "pesos",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "El color real de una superficie, sin luz ni sombras. Ilustración."
+      },
       "detect": {
         "label": "Detección",
         "blurb": "Cajas alrededor de los objetos. La tarea para la que está hecha la mayor parte de la biblioteca."

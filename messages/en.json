@@ -162,6 +162,10 @@
     "familyCount": "{count} families",
     "weightsShort": "weights",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "The true color of a surface, without light or shadows. Illustration."
+      },
       "detect": {
         "label": "Detection",
         "blurb": "Boxes around objects. The task most of the library is built for."

@@ -162,6 +162,10 @@
     "familyCount": "{count} family",
     "weightsShort": "bobot",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "Warna asli permukaan, tanpa cahaya atau bayangan. Ilustrasi."
+      },
       "detect": {
         "label": "Deteksi",
         "blurb": "Kotak di sekeliling objek. Task yang menjadi dasar sebagian besar library ini."

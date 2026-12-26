@@ -162,6 +162,10 @@
     "familyCount": "{count, plural, one {{count} rodzina} few {{count} rodziny} many {{count} rodzin} other {{count} rodziny}}",
     "weightsShort": "wagi",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "Prawdziwy kolor powierzchni, bez światła i cieni. Ilustracja."
+      },
       "detect": {
         "label": "Detekcja",
         "blurb": "Ramki wokół obiektów. Zadanie, pod które zbudowana jest większość biblioteki."

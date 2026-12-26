@@ -162,6 +162,10 @@
     "familyCount": "{count} Familien",
     "weightsShort": "Gewichte",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "Die wahre Farbe einer Oberfläche, ohne Licht und Schatten. Illustration."
+      },
       "detect": {
         "label": "Erkennung",
         "blurb": "Boxen um Objekte. Die Aufgabe, für die der größte Teil der Bibliothek gebaut ist."

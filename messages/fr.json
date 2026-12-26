@@ -162,6 +162,10 @@
     "familyCount": "{count} familles",
     "weightsShort": "poids",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "La vraie couleur d’une surface, sans lumière ni ombres. Illustration."
+      },
       "detect": {
         "label": "Détection",
         "blurb": "Des boîtes autour des objets. La tâche pour laquelle l'essentiel de la bibliothèque est conçu."

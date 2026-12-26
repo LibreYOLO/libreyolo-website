@@ -162,6 +162,10 @@
     "familyCount": "{count}개 계열",
     "weightsShort": "가중치",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "빛과 그림자를 뺀 표면 본래의 색. 설명용 그림입니다."
+      },
       "detect": {
         "label": "탐지",
         "blurb": "객체를 감싸는 박스. 라이브러리 대부분이 이 태스크를 위해 만들어졌습니다."

@@ -162,6 +162,10 @@
     "familyCount": "{count}ファミリー",
     "weightsShort": "重み",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "光や影を除いた、表面本来の色。画像はイメージ図です。"
+      },
       "detect": {
         "label": "検出",
         "blurb": "物体を囲むボックス。ライブラリの大部分はこのタスクのために作られています。"

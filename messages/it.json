@@ -162,6 +162,10 @@
     "familyCount": "{count} famiglie",
     "weightsShort": "pesi",
     "tasks": {
+      "albedo": {
+        "label": "Albedo",
+        "blurb": "Il vero colore di una superficie, senza luce né ombre. Illustrazione."
+      },
       "detect": {
         "label": "Rilevamento",
         "blurb": "Box attorno agli oggetti. Il task per cui è costruita la maggior parte della libreria."
